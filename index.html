@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workout Tracker</title>
+    <style>
+      :root {
+        --bg: #0f0f12;
+        --card: #1b1b1f;
+        --accent: #a855f7;
+        --text: #f3f3f3;
+        --muted: #a3a3a3;
+        --radius: 14px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 1rem;
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      .toggle-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .toggle-button {
+        background-color: var(--accent);
+        border: none;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .toggle-button:hover {
+        background-color: #9333ea;
+      }
+
+      .workout-section {
+        background-color: var(--card);
+        border-radius: var(--radius);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      .workout-section h2 {
+        margin-top: 0;
+        color: var(--accent);
+      }
+
+      .workout-section p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .exercise {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid #2b2b2f;
+      }
+
+      .exercise:last-child {
+        border-bottom: none;
+      }
+
+      .exercise a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .exercise a:hover {
+        color: var(--accent);
+      }
+
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        width: 18px;
+        height: 18px;
+      }
+
+      .warmup,
+      .cooldown {
+        font-style: italic;
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+
+      @media (min-width: 600px) {
+        body {
+          max-width: 600px;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Workout Tracker</h1>
+    <div class="toggle-container">
+      <button id="toggleMode" class="toggle-button">Switch to At Home</button>
+    </div>
+
+    <!-- ===== GYM WORKOUTS ===== -->
+    <div id="gymWorkouts" class="workouts">
+      <div class="workout-section">
+        <h2>🧡 DAY 1 – PUSH (Shoulders → Chest → Triceps)</h2>
+        <div class="warmup">
+          🔥 Warm-Up:<br />
+          5 min on bike or StairMaster<br />
+          Arm circles (30 sec each direction)<br />
+          Shoulder band pull-aparts ×15<br />
+          Chest openers and light push-ups ×10
+        </div>
+
+        <div class="exercise">
+          <a href="#">Seated DB Shoulder Press – 3×10–12</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Lateral Raises – 3×12–15</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Front Raises – 3×12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Incline DB Chest Press – 3×10</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Cable or DB Chest Flys – 3×12–15</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Overhead Triceps Extension – 3×10–12</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Triceps Rope Pushdowns – 3×12–15</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Arnold Press (optional finisher) – 2×10</a>
+          <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          🧘 Cool Down:<br />
+          Shoulder cross-body stretch<br />
+          Wall chest stretch<br />
+          Overhead triceps stretch<br />
+          Light band pulls ×15
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>💪 DAY 2 – PULL (Back + Biceps)</h2>
+        <div class="warmup">
+          🔥 Warm-Up:<br />
+          5 min rower<br />
+          Band pull-aparts ×15<br />
+          Scapular pull-ups ×10 (or shoulder rolls)
+        </div>
+
+        <div class="exercise">
+          <a href="#">Lat Pulldown – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Seated Cable Row – 3×10–12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Chest-Supported DB Row – 3×10</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Face Pulls – 3×12–15</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Hammer Curls – 3×10–12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Bicep 21s (optional finisher) – 1–2 sets</a>
+          <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          🧘 Cool Down:<br />
+          Arm across body stretch<br />
+          Lat stretch (lean to side)<br />
+          Wrist & forearm stretch
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>🍑 DAY 3 – LEGS + GLUTES</h2>
+        <div class="warmup">
+          🔥 Warm-Up:<br />
+          5 min StairMaster or treadmill walk (incline)<br />
+          Banded crab walks ×10 steps each side<br />
+          Bodyweight squats ×10<br />
+          Leg swings ×10 each
+        </div>
+
+        <div class="exercise">
+          <a href="#">Leg Press Machine – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Romanian Deadlift – 3×10–12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Glute Bridge / Hip Thrust – 3×12</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Cable Kickbacks / DB Kickbacks – 3×12–15</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Abductor Machine – 3×15</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Leg Curl Machine – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Walking Lunges / Sandbag Squats – finisher</a>
+          <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          🧘 Cool Down:<br />
+          Standing quad stretch<br />
+          Hamstring reach<br />
+          Pigeon or seated glute stretch<br />
+          Hip flexor stretch
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>⚡ DAY 4 – CORE + STABILITY (Abs + Glutes Assist)</h2>
+        <div class="warmup">
+          🔥 Warm-Up:<br />
+          3–5 min light cardio<br />
+          Cat-cow ×10<br />
+          Glute bridge ×10
+        </div>
+
+        <div class="exercise">
+          <a href="#">Weighted Dead Bug – 3×10 each side</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Plank Shoulder Taps – 3×30 sec</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Kettlebell Russian Twists – 3×16</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Standing KB Woodchop – 3×12 each side</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Glute Bridge March – 3×10 each leg</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Banded Crab Walk – 2×10 each direction</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Mountain Climbers – 2×30 sec</a> <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          🧘 Cool Down:<br />
+          Cobra stretch<br />
+          Lying spinal twist<br />
+          Glute & hamstring stretch
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AT HOME WORKOUTS ===== -->
+    <div id="homeWorkouts" class="workouts" style="display: none">
+      <div class="workout-section">
+        <h2>🧡 DAY 1 – PUSH (Shoulders / Chest / Triceps)</h2>
+        <div class="warmup">
+          Warm-Up:<br />
+          20 arm circles (each way)<br />
+          10 band pull-aparts<br />
+          10 wall or incline push-ups<br />
+          30 sec jumping jacks
+        </div>
+
+        <div class="exercise">
+          <a href="#">DB/KB Shoulder Press – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Front + Lateral Raise Combo – 3×12</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Floor Chest Press – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Standing DB Chest Fly – 3×12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Overhead Triceps Extension – 3×10</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Triceps Kickbacks – 3×12–15</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Arnold Press (optional finisher) – 2×10</a>
+          <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          Cool-Down:<br />
+          Chest doorway stretch<br />
+          Cross-body shoulder stretch<br />
+          Overhead triceps stretch
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>💪 DAY 2 – PULL (Back / Biceps)</h2>
+        <div class="warmup">
+          Warm-Up:<br />
+          Band pull-aparts ×15<br />
+          Arm swings ×10<br />
+          20 sec reverse shoulder rolls
+        </div>
+
+        <div class="exercise">
+          <a href="#">Bent-Over DB Row – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Single-Arm Row – 3×10 each</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Reverse Fly – 3×12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Banded Pull-Apart / Face Pull – 3×15</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Hammer Curl – 3×10–12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">21s (optional finisher) – 1–2 sets</a>
+          <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          Cool-Down:<br />
+          Lat stretch (arm overhead)<br />
+          Forearm stretch<br />
+          Upper-back stretch
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>🍑 DAY 3 – LEGS + GLUTES</h2>
+        <div class="warmup">
+          Warm-Up:<br />
+          10 bodyweight squats<br />
+          10 hip circles each direction<br />
+          10 banded crab walks each way<br />
+          10 glute bridges
+        </div>
+
+        <div class="exercise">
+          <a href="#">Goblet Squat – 3×10–12</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Romanian Deadlift – 3×10</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Reverse Lunge – 3×10 each</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Glute Bridge / Hip Thrust – 3×12</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Banded Crab Walk / Side Step – 3×10 each way</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Banded Kickbacks / DB Donkey Kicks – 3×12 each</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Calf Raises – 2×15–20</a> <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          Cool-Down:<br />
+          Hamstring stretch<br />
+          Quad stretch<br />
+          Seated figure-4 glute stretch
+        </div>
+      </div>
+
+      <div class="workout-section">
+        <h2>⚡ DAY 4 – CORE + GLUTES ASSIST</h2>
+        <div class="warmup">
+          Warm-Up:<br />
+          Cat-Cow ×10<br />
+          30 sec high knees<br />
+          10 bodyweight glute bridges
+        </div>
+
+        <div class="exercise">
+          <a href="#">Weighted Dead Bug – 3×10 each side</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Plank Shoulder Taps – 3×30 sec</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Russian Twists – 3×16</a> <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Glute Bridge March – 3×10 each leg</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Standing KB Woodchop – 3×12 each side</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Banded Monster Walk – 3×8 each</a>
+          <input type="checkbox" />
+        </div>
+        <div class="exercise">
+          <a href="#">Mountain Climbers – 2×30 sec</a> <input type="checkbox" />
+        </div>
+
+        <div class="cooldown">
+          Cool-Down:<br />
+          Cobra stretch<br />
+          Lying spinal twist<br />
+          Glute & hip flexor stretch
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleMode");
+      const gymWorkouts = document.getElementById("gymWorkouts");
+      const homeWorkouts = document.getElementById("homeWorkouts");
+
+      toggleBtn.addEventListener("click", () => {
+        const isGymVisible = gymWorkouts.style.display !== "none";
+        gymWorkouts.style.display = isGymVisible ? "none" : "block";
+        homeWorkouts.style.display = isGymVisible ? "block" : "none";
+        toggleBtn.textContent = isGymVisible
+          ? "Switch to Gym"
+          : "Switch to At Home";
+      });
+    </script>
+  </body>
+</html>
